@@ -1,0 +1,55 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-code-analyzer
+  
+  # Database configuration for Docker
+  datasource:
+    url: jdbc:h2:file:/app/data/aianalyzer
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  
+  vaadin:
+    servlet:
+      production-mode: true
+
+# Ollama configuration for Docker
+ollama:
+  base-url: ${OLLAMA_BASE_URL:http://ollama:11434}
+  model: ${OLLAMA_MODEL:deepseek-r1:latest}
+  timeout: ${OLLAMA_TIMEOUT:300}
+
+# Application configuration for Docker
+app:
+  analysis:
+    max-file-size: 10485760
+    max-files-per-analysis: 1000
+
+# Logging for Docker
+logging:
+  level:
+    com.rorisang.aianalyzer: INFO
+    root: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: /app/logs/ai-code-analyzer.log
+
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

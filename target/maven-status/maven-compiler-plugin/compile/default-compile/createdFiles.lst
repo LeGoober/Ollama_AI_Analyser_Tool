@@ -1,0 +1,13 @@
+com\rorisang\aianalyzer\service\DirectoryAnalysisService.class
+com\rorisang\aianalyzer\AiCodeAnalyzerApplication.class
+com\rorisang\aianalyzer\cli\AnalysisCommands.class
+com\rorisang\aianalyzer\ui\AdminView$SessionInfo.class
+com\rorisang\aianalyzer\service\PdfAnalysisService.class
+com\rorisang\aianalyzer\model\DirectoryAnalysis$AnalysisMetrics.class
+com\rorisang\aianalyzer\ui\MainView.class
+com\rorisang\aianalyzer\ui\AdminView.class
+com\rorisang\aianalyzer\model\FileInfo$FileType.class
+com\rorisang\aianalyzer\service\OllamaService.class
+com\rorisang\aianalyzer\model\FileInfo.class
+com\rorisang\aianalyzer\ui\AdminView$AnalysisMetric.class
+com\rorisang\aianalyzer\model\DirectoryAnalysis.class

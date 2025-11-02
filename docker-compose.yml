@@ -1,0 +1,139 @@
+version: '3.8'
+
+services:
+  # Ollama service for AI inference
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai-analyzer-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./models:/models
+    environment:
+      - OLLAMA_KEEP_ALIVE=24h
+    networks:
+      - ai-analyzer-network
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # Main application
+  ai-code-analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-analyzer-app
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./analysis-cache:/app/cache
+      # Mount directories you want to analyze
+      - /host/projects:/workspace:ro
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - JAVA_OPTS=-Xmx2g -Xms1g
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - ai-analyzer-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  # Optional: Database (PostgreSQL for production)
+  postgres:
+    image: postgres:15-alpine
+    container_name: ai-analyzer-db
+    environment:
+      POSTGRES_DB: aianalyzer
+      POSTGRES_USER: aianalyzer
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secure_password_change_me}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - ai-analyzer-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aianalyzer"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    profiles:
+      - production
+
+  # Optional: Redis for caching
+  redis:
+    image: redis:7-alpine
+    container_name: ai-analyzer-redis
+    volumes:
+      - redis_data:/data
+    networks:
+      - ai-analyzer-network
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    profiles:
+      - production
+
+  # CLI-only version for headless operation
+  ai-code-analyzer-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-analyzer-cli
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      # Mount directories you want to analyze
+      - /host/projects:/workspace:ro
+    environment:
+      - SPRING_PROFILES_ACTIVE=cli,docker
+      - OLLAMA_BASE_URL=http://ollama:11434
+    depends_on:
+      ollama:
+        condition: service_healthy
+    networks:
+      - ai-analyzer-network
+    profiles:
+      - cli
+    command: ["java", "-jar", "app.jar", "--spring.shell.interactive.enabled=true"]
+
+volumes:
+  ollama_data:
+    driver: local
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  ai-analyzer-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

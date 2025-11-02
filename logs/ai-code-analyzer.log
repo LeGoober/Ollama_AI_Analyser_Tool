@@ -1,0 +1,96 @@
+2025-09-10 13:29:14.105 [main] INFO  c.r.a.AiCodeAnalyzerApplication - Starting AiCodeAnalyzerApplication using Java 17.0.15 with PID 14488 (C:\Users\roris\Desktop\projects\ai-code-analyzer\target\classes started by roris in C:\Users\roris\Desktop\projects\ai-code-analyzer)
+2025-09-10 13:29:14.113 [main] INFO  c.r.a.AiCodeAnalyzerApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-10 13:29:18.193 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-10 13:29:18.295 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 70 ms. Found 0 JPA repository interfaces.
+2025-09-10 13:29:22.550 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-09-10 13:29:22.606 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-10 13:29:22.608 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.17]
+2025-09-10 13:29:23.215 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-10 13:29:23.217 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 8875 ms
+2025-09-10 13:29:23.755 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-09-10 13:29:24.494 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:aianalyzer user=SA
+2025-09-10 13:29:24.501 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-09-10 13:29:24.539 [main] INFO  o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:aianalyzer'
+2025-09-10 13:29:39.960 [main] INFO  c.v.f.s.VaadinServletContextInitializer - Search for subclasses and classes with annotations took 14461 ms
+2025-09-10 13:29:39.961 [main] INFO  c.v.f.s.VaadinServletContextInitializer - Due to slow search it is recommended to use the whitelisted-packages feature to make scanning faster.
+
+See the whitelisted-packages section in the docs at https://vaadin.com/docs/latest/flow/integrations/spring/configuration#special-configuration-parameters
+2025-09-10 13:29:41.171 [main] INFO  c.v.b.d.s.DevModeStartupListener - Starting dev-mode updaters in c:\Users\roris\Desktop\projects\ai-code-analyzer folder.
+2025-09-10 13:29:41.390 [main] INFO  c.v.f.s.f.s.FullDependenciesScanner - Visited 94 classes. Took 139 ms.
+2025-09-10 13:29:41.405 [main] INFO  c.v.f.s.f.BundleValidationUtil - Checking if a development mode bundle build is needed
+2025-09-10 13:29:42.621 [main] INFO  c.v.f.s.f.BundleValidationUtil - A development mode bundle build is not needed
+2025-09-10 13:29:42.821 [ForkJoinPool.commonPool-worker-2] INFO  c.v.f.s.f.TaskCopyFrontendFiles - Copying frontend resources from jar files ...
+2025-09-10 13:29:43.137 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-10 13:29:43.527 [ForkJoinPool.commonPool-worker-2] INFO  c.v.f.s.f.TaskCopyFrontendFiles - Visited 18 resources. Took 705 ms.
+2025-09-10 13:29:43.686 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-09-10 13:29:43.905 [main] INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2025-09-10 13:29:44.994 [main] INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-10 13:29:45.165 [main] WARN  org.hibernate.orm.deprecation - HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-10 13:29:45.985 [main] INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-10 13:29:46.005 [main] INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-10 13:29:51.055 [main] WARN  o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-10 13:29:53.361 [main] WARN  o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 009c3094-7f79-4c60-bfd4-df226c4c7e2f
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-09-10 13:29:53.820 [main] INFO  o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoint(s) beneath base path '/actuator'
+2025-09-10 13:29:53.910 [main] INFO  o.s.s.web.DefaultSecurityFilterChain - Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@7b47cbd1, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1429431c, org.springframework.security.web.context.SecurityContextHolderFilter@50cd40dd, org.springframework.security.web.header.HeaderWriterFilter@49111a6, org.springframework.web.filter.CorsFilter@64494b27, org.springframework.security.web.csrf.CsrfFilter@456c40af, org.springframework.security.web.authentication.logout.LogoutFilter@5c6215f1, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@3360569f, org.springframework.security.web.authentication.ui.DefaultLoginPageGeneratingFilter@4ff8958e, org.springframework.security.web.authentication.ui.DefaultLogoutPageGeneratingFilter@20a14fcf, org.springframework.security.web.authentication.www.BasicAuthenticationFilter@37942677, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@65649892, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6b8bfcfc, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@657d0149, org.springframework.security.web.access.ExceptionTranslationFilter@17686276, org.springframework.security.web.access.intercept.AuthorizationFilter@378d403b]
+2025-09-10 13:29:55.898 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereHandler com.vaadin.flow.server.communication.PushAtmosphereHandler mapped to context-path: /*
+2025-09-10 13:29:55.899 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed the following AtmosphereInterceptor mapped to AtmosphereHandler com.vaadin.flow.server.communication.PushAtmosphereHandler
+2025-09-10 13:29:56.056 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Atmosphere is using org.atmosphere.util.VoidAnnotationProcessor for processing annotation
+2025-09-10 13:29:56.096 [main] INFO  org.atmosphere.util.ForkJoinPool - Using ForkJoinPool  java.util.concurrent.ForkJoinPool. Set the org.atmosphere.cpr.broadcaster.maxAsyncWriteThreads to -1 to fully use its power.
+2025-09-10 13:29:56.120 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed WebSocketProtocol org.atmosphere.websocket.protocol.SimpleHttpProtocol 
+2025-09-10 13:29:56.140 [main] INFO  o.a.container.JSR356AsyncSupport - JSR 356 Mapping path /VAADIN/push
+2025-09-10 13:29:56.182 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installing Default AtmosphereInterceptors
+2025-09-10 13:29:56.184 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.CorsInterceptor : CORS Interceptor Support
+2025-09-10 13:29:56.186 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.CacheHeadersInterceptor : Default Response's Headers Interceptor
+2025-09-10 13:29:56.188 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.PaddingAtmosphereInterceptor : Browser Padding Interceptor Support
+2025-09-10 13:29:56.190 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.AndroidAtmosphereInterceptor : Android Interceptor Support
+2025-09-10 13:29:56.193 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.HeartbeatInterceptor : Heartbeat Interceptor Support
+2025-09-10 13:29:56.195 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.SSEAtmosphereInterceptor : SSE Interceptor Support
+2025-09-10 13:29:56.197 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.JSONPAtmosphereInterceptor : JSONP Interceptor Support
+2025-09-10 13:29:56.201 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.JavaScriptProtocol : Atmosphere JavaScript Protocol
+2025-09-10 13:29:56.202 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.WebSocketMessageSuspendInterceptor : org.atmosphere.interceptor.WebSocketMessageSuspendInterceptor
+2025-09-10 13:29:56.204 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.OnDisconnectInterceptor : Browser disconnection detection
+2025-09-10 13:29:56.207 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - 	org.atmosphere.interceptor.IdleResourceInterceptor : org.atmosphere.interceptor.IdleResourceInterceptor
+2025-09-10 13:29:56.208 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Set org.atmosphere.cpr.AtmosphereInterceptor.disableDefaults to disable them.
+2025-09-10 13:29:56.211 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor CORS Interceptor Support with priority FIRST_BEFORE_DEFAULT 
+2025-09-10 13:29:56.213 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Default Response's Headers Interceptor with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.215 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Browser Padding Interceptor Support with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.216 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Android Interceptor Support with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.217 [main] INFO  o.a.interceptor.HeartbeatInterceptor - HeartbeatInterceptor configured with padding value 'X', client frequency 0 seconds and server frequency 60 seconds
+2025-09-10 13:29:56.218 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Heartbeat Interceptor Support with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.220 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor SSE Interceptor Support with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.221 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor JSONP Interceptor Support with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.222 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Atmosphere JavaScript Protocol with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.223 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor org.atmosphere.interceptor.WebSocketMessageSuspendInterceptor with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.224 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor Browser disconnection detection with priority AFTER_DEFAULT 
+2025-09-10 13:29:56.225 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor org.atmosphere.interceptor.IdleResourceInterceptor with priority BEFORE_DEFAULT 
+2025-09-10 13:29:56.227 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using EndpointMapper class org.atmosphere.util.DefaultEndpointMapper
+2025-09-10 13:29:56.230 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using BroadcasterCache: org.atmosphere.cache.UUIDBroadcasterCache
+2025-09-10 13:29:56.232 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Default Broadcaster Class: org.atmosphere.cpr.DefaultBroadcaster
+2025-09-10 13:29:56.234 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Broadcaster Shared List Resources: false
+2025-09-10 13:29:56.234 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Broadcaster Polling Wait Time 100
+2025-09-10 13:29:56.235 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Shared ExecutorService supported: true
+2025-09-10 13:29:56.237 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Messaging ExecutorService Pool Size unavailable - Not instance of ThreadPoolExecutor
+2025-09-10 13:29:56.238 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Async I/O Thread Pool Size: 200
+2025-09-10 13:29:56.239 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using BroadcasterFactory: org.atmosphere.cpr.DefaultBroadcasterFactory
+2025-09-10 13:29:56.240 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using AtmosphereResurceFactory: org.atmosphere.cpr.DefaultAtmosphereResourceFactory
+2025-09-10 13:29:56.241 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Using WebSocketProcessor: org.atmosphere.websocket.DefaultWebSocketProcessor
+2025-09-10 13:29:56.251 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Invoke AtmosphereInterceptor on WebSocket message true
+2025-09-10 13:29:56.252 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - HttpSession supported: true
+2025-09-10 13:29:56.252 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Atmosphere is using org.atmosphere.inject.InjectableObjectFactory for dependency injection and object creation
+2025-09-10 13:29:56.253 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Atmosphere is using async support: org.atmosphere.container.JSR356AsyncSupport running under container: Apache Tomcat/10.1.17 using jakarta.servlet/3.0 and jsr356/WebSocket API
+2025-09-10 13:29:56.254 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Atmosphere Framework 3.0.3.slf4jvaadin2 started.
+2025-09-10 13:29:56.267 [main] INFO  o.atmosphere.cpr.AtmosphereFramework - Installed AtmosphereInterceptor  Track Message Size Interceptor using | with priority BEFORE_DEFAULT 
+2025-09-10 13:29:56.494 [main] INFO  c.v.f.s.DefaultDeploymentConfiguration - 
+Vaadin is running in DEVELOPMENT mode - do not use for production deployments.
+2025-09-10 13:29:56.637 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path ''
+2025-09-10 13:29:56.667 [main] INFO  c.r.a.AiCodeAnalyzerApplication - Started AiCodeAnalyzerApplication in 44.212 seconds (process running for 45.947)
+2025-09-10 13:30:18.451 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-10 13:30:18.452 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-09-10 13:30:18.455 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2025-09-10 13:30:39.446 [http-nio-8080-exec-10] INFO  c.v.flow.spring.SpringInstantiator - The number of beans implementing 'I18NProvider' is 0. Cannot use Spring beans for I18N, falling back to the default behavior
+2025-09-10 16:18:32.127 [HikariPool-1 housekeeper] WARN  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h36m39s554ms200µs900ns).

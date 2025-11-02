@@ -1,0 +1,17 @@
+{
+  "frontendFolder": "C:/Users/roris/Desktop/5.projects/2.java_projects/4.Personal_Projects/2.ai-code-analyzer/frontend",
+  "themeFolder": "themes",
+  "themeResourceFolder": "C:/Users/roris/Desktop/5.projects/2.java_projects/4.Personal_Projects/2.ai-code-analyzer/frontend/generated/jar-resources",
+  "staticOutput": "target/classes/META-INF/VAADIN/webapp/VAADIN/static",
+  "generatedFolder": "generated",
+  "statsOutput": "target/classes/META-INF/VAADIN/webapp/../config/",
+  "frontendBundleOutput": "target/classes/META-INF/VAADIN/webapp/",
+  "devBundleOutput": "C:/Users/roris/Desktop/5.projects/2.java_projects/4.Personal_Projects/2.ai-code-analyzer/target/dev-bundle/webapp",
+  "devBundleStatsOutput": "C:/Users/roris/Desktop/5.projects/2.java_projects/4.Personal_Projects/2.ai-code-analyzer/target/dev-bundle/config",
+  "jarResourcesFolder": "C:/Users/roris/Desktop/5.projects/2.java_projects/4.Personal_Projects/2.ai-code-analyzer/frontend/generated/jar-resources",
+  "themeName": "",
+  "clientServiceWorkerSource": "C:\\Users\\roris\\Desktop\\5.projects\\2.java_projects\\4.Personal_Projects\\2.ai-code-analyzer\\target\\sw.ts",
+  "pwaEnabled": false,
+  "offlineEnabled": false,
+  "offlinePath": "'offline.html'"
+}

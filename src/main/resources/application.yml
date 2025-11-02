@@ -1,0 +1,131 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-code-analyzer
+  
+  # Database configuration (H2 in-memory for development)
+  datasource:
+    url: jdbc:h2:mem:aianalyzer
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+  
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+  
+  # H2 Console (for development)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # Vaadin configuration
+  vaadin:
+    servlet:
+      production-mode: false
+  
+  # Shell configuration
+  shell:
+    interactive:
+      enabled: true
+    noninteractive:
+      enabled: false
+
+# Ollama configuration
+ollama:
+  base-url: http://localhost:11434
+  model: deepseek-r1:latest
+  timeout: 300
+
+# Application configuration
+app:
+  analysis:
+    max-file-size: 10485760  # 10MB
+    max-files-per-analysis: 1000
+    ignored-extensions:
+      - class
+      - jar
+      - war
+      - exe
+      - dll
+      - so
+      - dylib
+    ignored-directories:
+      - .git
+      - .idea
+      - .vscode
+      - node_modules
+      - target
+      - build
+      - .gradle
+      - dist
+      - out
+      - bin
+
+# Logging configuration
+logging:
+  level:
+    com.rorisang.aianalyzer: INFO
+    org.springframework.web.reactive.function.client: DEBUG
+    org.springframework.shell: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/ai-code-analyzer.log
+
+# Management/Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+
+# Firebase configuration (optional)
+firebase:
+  enabled: false
+  credentials-path: firebase-service-account.json
+  database-url: https://your-project.firebaseio.com
+
+---
+# Production profile
+spring:
+  config:
+    activate:
+      on-profile: production
+  
+  vaadin:
+    servlet:
+      production-mode: true
+  
+  datasource:
+    url: jdbc:h2:./data/aianalyzer
+    
+logging:
+  level:
+    root: WARN
+    com.rorisang.aianalyzer: INFO
+    
+---
+# CLI-only profile for headless execution
+spring:
+  config:
+    activate:
+      on-profile: cli
+  main:
+    web-application-type: none
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration
+      - com.vaadin.flow.spring.VaadinServletConfiguration
+
+server:
+  port: -1  # Disable web server
